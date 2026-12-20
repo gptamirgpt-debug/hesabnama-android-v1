@@ -101,9 +101,14 @@ body{font-family:Vazirmatn,"IRANSansX","IRANSans","Shabnam",Tahoma,sans-serif}
 @media(max-width:560px){.item-card{flex-direction:column;align-items:stretch}.item-tools{flex-direction:row;justify-content:space-between;align-items:center;width:100%}}
 /* Subtle seasonal sparkle beside the brand title (remove this rule and the span to turn it off) */
 .seasonal-mark{display:inline-block;margin-inline-start:6px;font-size:11px;color:var(--yellow);opacity:.75;vertical-align:top;line-height:1.9}
+/* Festive garland: decorative string lights across the top edge (remove this block and the div to turn it off) */
+.festive-lights{position:fixed;top:0;left:0;right:0;height:22px;pointer-events:none;z-index:50;background:linear-gradient(90deg,transparent,rgba(120,120,120,.35) 8%,rgba(120,120,120,.35) 92%,transparent) 0 6px/100% 2px no-repeat,radial-gradient(circle,#ff6b6b 3.5px,transparent 4.5px) 0 4px/38px 22px repeat-x,radial-gradient(circle,#ffd166 3.5px,transparent 4.5px) 19px 8px/38px 22px repeat-x;animation:festive-twinkle 2.4s ease-in-out infinite alternate}
+@keyframes festive-twinkle{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.festive-lights{animation:none}}
 </style>
 </head>
 <body>
+<div class="festive-lights" aria-hidden="true"></div>
 <div class="app-shell">
   <header class="topbar">
     <div class="brand-lockup">
