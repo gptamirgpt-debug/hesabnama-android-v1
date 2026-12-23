@@ -149,6 +149,17 @@ body.yalda-home .status-cover{background:var(--bg)}
 .dp-wheels::before,.dp-wheels::after{content:"";position:absolute;left:0;right:0;height:70px;z-index:2;pointer-events:none}
 .dp-wheels::before{top:0;background:linear-gradient(var(--panel),transparent)}
 .dp-wheels::after{bottom:0;background:linear-gradient(transparent,var(--panel))}
+
+/* home cards: equal two-column layout */
+.home-loan-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:10px!important}
+.home-loan-grid .summary-card,.home-loan-grid .summary-card:nth-child(3){grid-column:auto!important;min-height:0!important;padding:11px 12px!important;gap:5px!important}
+.home-loan-grid .summary-card .card-label{font-size:12px}
+.home-loan-grid .summary-card .big-number{font-size:24px}
+.home-loan-grid .summary-card .card-bottom span{display:none}
+.home-loan-grid .summary-card .card-bottom{justify-content:flex-start;font-size:11px}
+.home-loan-grid .summary-card .view-link{display:inline-flex;align-items:center;gap:4px}
+.home-loan-grid .summary-card .view-link svg{width:13px;height:13px;flex:0 0 auto}
+.home-loan-grid .blue-preview strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
