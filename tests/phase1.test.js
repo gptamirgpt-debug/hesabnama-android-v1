@@ -105,6 +105,13 @@ const near = (a, b) => Math.abs(a - b) < 1;
   for (const [w, h] of sizes) { const p2 = await browser.newPage({ viewport: { width: w, height: h } }); const e2 = []; p2.on('pageerror', e => e2.push(e.message)); await p2.goto(URL); await p2.waitForTimeout(250); await p2.evaluate(() => openSandbox()); for (const v of ['home', 'commitments', 'calendar', 'reports', 'more']) { await p2.evaluate(x => go(x), v); await p2.waitForTimeout(200); const ov = await p2.evaluate(() => document.documentElement.scrollWidth - innerWidth); rendered++; if (ov > 1) overflow.push(`${w}x${h}:${v}:${ov}`); } if (e2.length) overflow.push(`${w}: ${e2[0]}`); await p2.close(); }
   ok('20 بدون سرریز افقی و خطا در ۴ اندازه صفحه اندروید', overflow.length === 0 && rendered === 20, overflow);
 
+  r = await run(() => { const d = activeData(); d.items = []; d.payments = {}; d.partialPayments = []; d.settlements = [];
+    const mk = (id, type, off) => { const j = jalaliFromDate(new Date(todayDate.getTime() + off * 86400000)); d.items.push({ id, type, title: 'T' + id, amount: 1000, firstDue: '', debt: { person: 'x', transactionDate: jstr(TODAY), expectedDate: jstr(j) } }); };
+    mk('a', 'payable', 2); mk('b', 'receivable', -3); mk('c', 'payable', 20); saveActive(); tab = 'home'; currentView = 'home'; render();
+    const n = document.querySelectorAll('[data-action="home-debt"]').length; document.querySelector('[data-action="home-debt"]').click();
+    return { n, dots: [...attentionTypes()].sort().join(), f: commitFilter }; });
+  ok('21 کارت سررسید بدهکار/بستانکار در خانه (شامل معوق) و ناوبری', r.n === 2 && r.dots === 'payable,receivable' && r.f === 'payable', r);
+
   ok('بدون خطای جاوااسکریپت در کل اجرا', errs.length === 0, errs);
   console.log(`\nنتیجه: ${pass} قبول، ${fail} رد`); if (fail) console.log('ردشده‌ها:', failures.join(' | '));
   await browser.close(); process.exit(fail ? 1 : 0);
